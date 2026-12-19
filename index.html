@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Term Transcript Sheet</title>
+    <link rel="stylesheet" href="transcript.css">
+</head>
+<body>
+    <main class="sheet">
+        <header class="masthead">
+            <p class="eyebrow">Academic Evaluation Form</p>
+            <h1>Term Transcript Sheet</h1>
+            <p class="lead">Record student details and course marks to calculate the final average and standing.</p>
+        </header>
+
+        <section class="student-grid">
+            <label class="field">
+                <span>Student Name</span>
+                <input type="text" id="pupilName" placeholder="Enter full name">
+            </label>
+            <label class="field">
+                <span>Program / Track</span>
+                <input type="text" id="pupilTrack" placeholder="e.g., Software Engineering">
+            </label>
+            <label class="field">
+                <span>Term / Year</span>
+                <input type="text" id="pupilTerm" placeholder="e.g., Fall 2026">
+            </label>
+        </section>
+
+        <section class="course-section">
+            <div class="section-head">
+                <h2>Coursework Records</h2>
+                <button type="button" id="appendRowBtn" class="btn-text">+ New Course Row</button>
+            </div>
+
+            <div class="list-labels">
+                <span>Course Name</span>
+                <span>Score (0–100)</span>
+                <span></span>
+            </div>
+
+            <div id="rowsContainer" class="rows-container"></div>
+            <p id="alertLine" class="alert-line" hidden></p>
+        </section>
+
+        <section class="control-strip">
+            <button type="button" id="finalizeBtn" class="btn-fill">Calculate Final Grade</button>
+            <button type="button" id="startOverBtn" class="btn-outline">Clear Sheet</button>
+        </section>
+
+        <section id="verdictBox" class="verdict-box" hidden>
+            <div class="verdict-top">
+                <div>
+                    <span class="verdict-kicker">Official Result</span>
+                    <h3 id="verdictOwner">Student</h3>
+                    <p id="verdictSub"></p>
+                </div>
+                <div class="stamp">
+                    <span id="verdictLetter">-</span>
+                    <small>Grade</small>
+                </div>
+            </div>
+
+            <div class="verdict-grid">
+                <div class="cell">
+                    <span class="cell-label">Average Score</span>
+                    <strong id="verdictPercent">0%</strong>
+                </div>
+                <div class="cell">
+                    <span class="cell-label">Courses Evaluated</span>
+                    <strong id="verdictTotal">0</strong>
+                </div>
+                <div class="cell">
+                    <span class="cell-label">Standing</span>
+                    <strong id="verdictStatus">-</strong>
+                </div>
+            </div>
+
+            <p id="verdictPraise" class="verdict-praise"></p>
+        </section>
+    </main>
+
+    <script src="transcript.js"></script>
+</body>
+</html>
